@@ -201,6 +201,14 @@ Configure *glbinding* with your preferred or default generator, e.g., for Visual
 > cmake .. -G "Visual Studio 17 2022" -A x64
 ```
 
+When only the core binding is needed, versions with the `OPTION_BUILD_AUX` option can skip the auxiliary library. From the build directory, configure with:
+
+```bash
+> cmake .. -DOPTION_BUILD_AUX=OFF -DOPTION_BUILD_TOOLS=OFF -DOPTION_BUILD_EXAMPLES=OFF -DOPTION_BUILD_TESTS=OFF
+```
+
+Link only `glbinding::glbinding` in a consuming project if the auxiliary library is disabled. Features such as auxiliary logging and meta information require `glbinding::glbinding-aux`.
+
 In order to compile the project, either use you favorite Editor/IDE with the created project or use CMake as follows:
 
 ```bash
